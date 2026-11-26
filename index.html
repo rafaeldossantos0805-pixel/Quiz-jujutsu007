@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jujutsu Kaisen — Exame de Classificação Feiticeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cursed-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <main class="container">
+    <!-- TELA INICIAL -->
+    <section id="screen-start" class="card screen active">
+      <div class="badge-top">ESCOLA TÉCNICA DE JUJUTSU DE TÓQUIO</div>
+      <h1 class="title">JUJUTSU KAISEN<br><span>EXAME DE GRAU</span></h1>
+      <p class="subtitle">
+        Teste seus conhecimentos sobre técnicas amaldiçoadas, expansões de domínio e história.
+        Responda <strong>15 perguntas</strong> sorteadas aleatoriamente e descubra sua classificação oficial.
+      </p>
+
+      <div class="difficulty-box">
+        <label class="section-label">SELECIONE O NÍVEL DA MISSÃO</label>
+        <div class="difficulty-grid" id="difficulty-selector">
+          <button type="button" class="diff-btn active" data-diff="facil">
+            <span class="diff-grade">GRAU 3 - 2</span>
+            <strong>Fácil</strong>
+            <small>Fundamentos & Personagens</small>
+          </button>
+          <button type="button" class="diff-btn" data-diff="medio">
+            <span class="diff-grade">GRAU 1</span>
+            <strong>Médio</strong>
+            <small>Técnicas, Arcos & Regras</small>
+          </button>
+          <button type="button" class="diff-btn" data-diff="dificil">
+            <span class="diff-grade">GRAU ESPECIAL</span>
+            <strong>Difícil</strong>
+            <small>Detalhes Profundos & Mangá</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="btn-start" class="btn-primary">INICIAR EXAME</button>
+        <button id="btn-open-ranking" class="btn-secondary">VER RANKING</button>
+      </div>
+    </section>
+
+    <!-- TELA DO QUIZ -->
+    <section id="screen-quiz" class="card screen">
+      <header class="quiz-header">
+        <div class="hud-pill">
+          <span class="hud-label">DIFICULDADE</span>
+          <strong id="hud-diff">FÁCIL</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">QUESTÃO</span>
+          <strong id="hud-progress">1 / 15</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">TEMPO</span>
+          <strong id="hud-timer">00:00</strong>
+        </div>
+      </header>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="question-area">
+        <h2 id="question-text">Carregando pergunta...</h2>
+        <div class="options-list" id="options-list"></div>
+      </div>
+
+      <div id="feedback-box" class="feedback-box hidden">
+        <p id="feedback-text"></p>
+        <button id="btn-next" class="btn-primary">PRÓXIMA QUESTÃO →</button>
+      </div>
+    </section>
+
+    <!-- TELA DE RESULTADO -->
+    <section id="screen-result" class="card screen">
+      <div class="badge-top">RELATÓRIO DE AVALIAÇÃO CONCLUÍDO</div>
+      <h2 class="result-heading">SUA CLASSIFICAÇÃO</h2>
+
+      <div class="rank-emblem" id="rank-emblem">
+        <span class="rank-tier" id="result-grade">GRAU ESPECIAL</span>
+        <h3 class="rank-title" id="result-title">Nível Gojo Satoru</h3>
+      </div>
+
+      <p class="rank-desc" id="result-desc"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>ACERTOS</span>
+          <strong id="stat-score">15 / 15</strong>
+        </div>
+        <div class="stat-box">
+          <span>TEMPO TOTAL</span>
+          <strong id="stat-time">01:12</strong>
+        </div>
+        <div class="stat-box">
+          <span>DIFICULDADE</span>
+          <strong id="stat-diff">Difícil</strong>
+        </div>
+      </div>
+
+      <form id="save-score-form" class="save-form">
+        <input type="text" id="player-name" maxlength="20" placeholder="Digite seu nome de feiticeiro..." required />
+        <button type="submit" class="btn-primary">SALVAR NO RANKING</button>
+      </form>
+      <p id="save-msg" class="save-msg hidden">Resultado registrado no mural da Escola Jujutsu!</p>
+
+      <div class="actions-row">
+        <button id="btn-restart" class="btn-primary">NOVA RODADA (NOVAS PERGUNTAS)</button>
+        <button id="btn-home" class="btn-secondary">TELA INICIAL</button>
+      </div>
+    </section>
+
+    <!-- TELA DE RANKING -->
+    <section id="screen-ranking" class="card screen">
+      <div class="badge-top">MURAL DE HONRA</div>
+      <h2 class="result-heading">CLASSIFICAÇÃO GERAL</h2>
+      <p class="subtitle">Ordenado por maior pontuação e menor tempo de conclusão.</p>
+
+      <div class="table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Feiticeiro</th>
+              <th>Classe</th>
+              <th>Nível</th>
+              <th>Acertos</th>
+              <th>Tempo</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+
+      <div class="actions-row">
+        <button id="btn-ranking-back" class="btn-primary">VOLTAR</button>
+        <button id="btn-clear-ranking" class="btn-danger">LIMPAR HISTÓRICO</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
